@@ -2,6 +2,8 @@
 
 A democratic social network platform for magicians with features for booking leads, referenda, elections, and chat.
 
+> Note: Configure environment variables instead of committing secrets to source control.
+
 ## Features
 
 - User registration and authentication with password encryption
@@ -39,6 +41,18 @@ A democratic social network platform for magicians with features for booking lea
    ```
    npm run dev
    ```
+
+## Environment Variables
+
+The server reads configuration from environment variables:
+
+- `PORT` – Port for the HTTP server (Render sets this automatically)
+- `SUPABASE_URL` – Your Supabase project URL
+- `SUPABASE_KEY` – Your Supabase service role or anon key
+- `EMAIL_USER` – SMTP username (e.g., Gmail address)
+- `EMAIL_PASS` – SMTP password or app password
+
+Create `.env` locally and set these values. Do not commit real secrets.
 
 ## Database Schema
 
