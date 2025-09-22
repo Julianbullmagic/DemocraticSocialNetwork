@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magician's Democratic Network</title>
+    <link rel="stylesheet" href="public/style.css">
+</head>
+<body>
+    <header>
+        <h1>Magician's Democratic Network</h1>
+        <nav id="main-nav">
+            <!-- Navigation will be populated by JavaScript -->
+        </nav>
+        <div id="user-controls">
+            <!-- User controls (login/logout) will be populated by JavaScript -->
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Main content will be loaded here based on selected tab -->
+    </main>
+
+    <div id="chat-container" class="chat-hidden">
+        <div id="chat-header">
+            <span>Chat</span>
+            <button id="minimize-chat">_</button>
+        </div>
+        <div id="chat-tabs">
+            <!-- Chat tabs will be populated by JavaScript -->
+        </div>
+        <div id="chat-messages">
+            <!-- Chat messages will be populated by JavaScript -->
+        </div>
+        <div id="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Type your message...">
+            <button id="send-message">Send</button>
+        </div>
+    </div>
+
+    <button id="toggle-chat" class="chat-toggle-button">Chat</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>
