@@ -30,24 +30,6 @@ class ApiService {
     return await response.json();
   }
 
-  // Booking leads
-  async postBookingLead(title, description, contact, userId) {
-    const response = await fetch(`${this.baseUrl}/leads`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ title, description, contact, userId })
-    });
-    
-    return await response.json();
-  }
-
-  async getBookingLeads() {
-    const response = await fetch(`${this.baseUrl}/leads`);
-    return await response.json();
-  }
-
   // Referendum suggestions
   async postReferendumSuggestion(title, description, userId) {
     const response = await fetch(`${this.baseUrl}/referendum-suggestions`, {

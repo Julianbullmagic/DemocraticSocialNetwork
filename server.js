@@ -15,6 +15,7 @@ const io = socketIo(server);
 app.use(express.json());
 app.use(express.static('public'));
 app.use('/src', express.static('src'));
+app.use('/', express.static('public'));
 
 // Supabase setup
 const supabaseUrl = process.env.SUPABASE_URL;
@@ -33,6 +34,11 @@ const transporter = nodemailer.createTransport({
 // Serve the main HTML file
 app.get('/', (req, res) => {
   res.sendFile(__dirname + '/index.html');
+});
+
+// Serve a blank favicon to avoid 404s in local dev
+app.get('/favicon.ico', (req, res) => {
+  res.status(204).end();
 });
 
 // User registration endpoint
@@ -87,30 +93,6 @@ app.post('/api/login', async (req, res) => {
     const { password: _, ...userWithoutPassword } = data;
     
     res.json({ message: 'Login successful', user: userWithoutPassword });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// Create booking lead
-app.post('/api/leads', async (req, res) => {
-  try {
-    const { title, description, contact, userId } = req.body;
-    
-    // Save lead to Supabase
-    const { data, error } = await supabase
-      .from('booking_leads')
-      .insert([
-        { title, description, contact, user_id: userId }
-      ])
-      .select();
-    
-    if (error) throw error;
-    
-    // Send email notifications
-    sendEmailNotifications('New Booking Lead Posted', `A new booking lead has been posted: ${title}`);
-    
-    res.status(201).json({ message: 'Lead created successfully', lead: data[0] });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

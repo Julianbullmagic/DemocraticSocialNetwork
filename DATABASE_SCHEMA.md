@@ -18,20 +18,6 @@ CREATE TABLE users (
 );
 ```
 
-### booking_leads
-Stores booking lead posts made by users.
-
-```sql
-CREATE TABLE booking_leads (
-  id SERIAL PRIMARY KEY,
-  title VARCHAR(200) NOT NULL,
-  description TEXT NOT NULL,
-  contact TEXT NOT NULL,
-  user_id INTEGER REFERENCES users(id),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
 ### referendum_suggestions
 Stores referendum suggestions made by users.
 
@@ -101,7 +87,6 @@ CREATE TABLE chat_messages (
 
 ## Relationships
 
-- Users can post multiple booking leads
 - Users can suggest multiple referenda
 - Users can vote on multiple referenda (but only once per referendum)
 - Users can vote for multiple candidates in elections (but only once per candidate)

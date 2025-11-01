@@ -18,7 +18,6 @@ let chatMinimized = true;
 // Tab definitions
 const tabs = [
     { id: 'newsfeed', label: 'Newsfeed', requiresAuth: true },
-    { id: 'booking-leads', label: 'Booking Leads', requiresAuth: true },
     { id: 'referenda-suggestions', label: 'Referenda Suggestions', requiresAuth: true },
     { id: 'referenda', label: 'Referenda', requiresAuth: true },
     { id: 'elections', label: 'Elections', requiresAuth: true },
@@ -110,22 +109,6 @@ function loadTabContent(tabId) {
     switch(tabId) {
         case 'newsfeed':
             tabContent.innerHTML = '<h2>Newsfeed</h2><p>Latest updates from the magician community.</p>';
-            break;
-            
-        case 'booking-leads':
-            tabContent.innerHTML = `
-                <h2>Booking Leads</h2>
-                <form id="booking-lead-form">
-                    <input type="text" id="lead-title" placeholder="Lead Title" required>
-                    <textarea id="lead-description" placeholder="Description" required></textarea>
-                    <input type="text" id="lead-contact" placeholder="Contact Information" required>
-                    <button type="submit">Post Lead</button>
-                </form>
-                <div id="leads-list">
-                    <h3>Recent Leads</h3>
-                    <!-- Leads will be populated here -->
-                </div>
-            `;
             break;
             
         case 'referenda-suggestions':
